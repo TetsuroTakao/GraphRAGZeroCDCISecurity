@@ -1,11 +1,13 @@
+```mermaid
+%%{init: {'themeVariables': {'background': 'transparent'}}}%%
 flowchart LR
     %% ダークトーン・スタイル定義
-    classDef edge fill:#22075e,stroke:#b37feb,stroke-width:2px,color:#f9f0ff,font-size:9px;
-    classDef app fill:#002766,stroke:#69c0ff,stroke-width:2px,color:#e6f7ff,font-size:9px;
-    classDef data fill:#092b00,stroke:#95de64,stroke-width:2px,color:#f6ffed,font-size:9px;
-    classDef identity fill:#612500,stroke:#ffc069,stroke-width:2px,color:#fff7e6,font-size:9px;
-    classDef ops fill:#1f1f1f,stroke:#8c8c8c,stroke-width:1px,stroke-dasharray: 5 5,color:#f0f0f0,font-size:9px;
-    classDef ext fill:#5c0011,stroke:#ff7875,stroke-width:1px,color:#fff1f0,font-size:9px;
+    classDef edge fill:#22075e,stroke:#b37feb,stroke-width:2px,color:#f9f0ff,font-size:14px;
+    classDef app fill:#002766,stroke:#69c0ff,stroke-width:2px,color:#e6f7ff,font-size:14px;
+    classDef data fill:#092b00,stroke:#95de64,stroke-width:2px,color:#f6ffed,font-size:14px;
+    classDef identity fill:#612500,stroke:#ffc069,stroke-width:2px,color:#fff7e6,font-size:14px;
+    classDef ops fill:#1f1f1f,stroke:#8c8c8c,stroke-width:1px,stroke-dasharray: 5 5,color:#f0f0f0,font-size:14px;
+    classDef ext fill:#5c0011,stroke:#ff7875,stroke-width:1px,color:#fff1f0,font-size:14px;
 
     %% 左側：外部・認証基盤
     subgraph LeftCol [認証基盤]
@@ -26,13 +28,13 @@ flowchart LR
         direction TB
         subgraph Edge [エッジ・フロントエンド]
             direction TB
-            SWA["Azure Static Web Apps<br/>Free"]:::edge
-            AFD["Azure Front Door Standard<br/>WAF Custom Rules"]:::edge
+            SWA["Azure Static Web Apps"]:::edge
+            AFD["Azure Front Door<br/>WAF Custom Rules"]:::edge
         end
 
         subgraph Gateway [API Gateway]
             direction TB
-            APIM["Azure API Management<br/>Consumption"]:::edge
+            APIM["Azure API Management"]:::edge
         end
 
         SWA --> AFD
@@ -42,12 +44,12 @@ flowchart LR
     %% 中央右：アプリケーション層
     subgraph Application [アプリケーション]
         direction TB
-        ASP["Azure App Service Plan<br/>Linux / P0v3 または S1"]:::ops
+        ASP["Azure App Service Plan"]:::ops
 
         subgraph Slots [デプロイスロット]
             direction TB
-            Blue["Production Slot<br/>Blue / ASP.NET Core BFF"]:::app
-            Green["Staging Slot<br/>Green / ASP.NET Core BFF"]:::app
+            Blue["Production Blue<br />ASP.NET Core BFF"]:::app
+            Green["Staging Green<br />ASP.NET Core BFF"]:::app
             Green -.->|"検証後にSwap"| Blue
         end
 
@@ -58,8 +60,8 @@ flowchart LR
     %% 右側：データ・シークレット層
     subgraph Data [データ・シークレット]
         direction TB
-        SQL[("Azure SQL Database<br/>Basic / 5 DTU")]:::data
-        KV[("Azure Key Vault<br/>Standard")]:::data
+        SQL[("Azure SQL Database")]:::data
+        KV[("Azure Key Vault")]:::data
     end
 
     %% フロー接続（左 → 中央左 → 中央右 → 右）
@@ -82,3 +84,4 @@ flowchart LR
     style Application fill:#69c0ff33,stroke:#69c0ff
     style Slots fill:#1890ff38,stroke:#40a9ff
     style Data fill:#95de6433,stroke:#95de64
+```
